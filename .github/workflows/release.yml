@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. v0.0.1)'
+        description: 'Release tag (e.g. v1.4-beta). Spaces are normalized to dashes.'
         required: true
 
 permissions:
@@ -133,19 +133,32 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      TAG: ${{ inputs.tag || github.ref_name }}
+      RAW_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
           merge-multiple: true
 
-      - name: Create release if needed
+      - name: Resolve release tag
         run: |
+          TAG=$(printf '%s' "$RAW_TAG" | tr ' ' '-' | sed -E 's/[^A-Za-z0-9._-]+/-/g; s/^-+//; s/-+$//')
+          if [ -z "$TAG" ]; then TAG="v$(date +%Y%m%d-%H%M)"; fi
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "TITLE=Book and Quill $RAW_TAG" >> "$GITHUB_ENV"
+          if [ "$TAG" != "$RAW_TAG" ]; then
+            echo "Tag normalizado: '$RAW_TAG' -> '$TAG'"
+          fi
+
+      - name: Create or rename release
+        run: |
+          if [ "$RAW_TAG" != "$TAG" ] && gh release view "$RAW_TAG" >/dev/null 2>&1; then
+            gh release edit "$RAW_TAG" --tag "$TAG" --target "$GITHUB_SHA"
+          fi
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" \
               --target "$GITHUB_SHA" \
-              --title "Book and Quill $TAG" \
+              --title "$TITLE" \
               --generate-notes
           fi
 
@@ -168,4 +181,4 @@ jobs:
           done
 
       - name: Publish release
-        run: gh release edit "$TAG" --draft=false --latest
+        run: gh release edit "$TAG" --draft=false --latest --title "$TITLE"

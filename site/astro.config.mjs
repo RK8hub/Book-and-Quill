@@ -2,8 +2,7 @@ import {defineConfig} from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://rk8hub.github.io',
-  base: '/Book-and-Quill/',
+  site: 'https://book-and-quill.rk8.dev',
   vite: {
     plugins: [tailwindcss()],
   },

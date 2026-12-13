@@ -4,7 +4,7 @@ Editor de libros pixelado inspirado en Minecraft: 19 caracteres por línea, 14 l
 por página, códigos de color `§` y guardado local. Es una **reinterpretación fan**
 hecha desde cero, no un producto oficial.
 
-- Web: <https://rk8hub.github.io/Book-and-Quill/>
+- Web: <https://book-and-quill.rk8.dev/>
 - Descargas: <https://github.com/RK8hub/Book-and-Quill/releases>
 - Plataformas: Android, Linux, Windows y macOS (además de la versión web).
 

@@ -130,16 +130,39 @@ jobs:
     name: Publish release
     needs: [android, linux, windows, macos]
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
           merge-multiple: true
 
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ inputs.tag || github.ref_name }}
-          name: Book and Quill ${{ inputs.tag || github.ref_name }}
-          generate_release_notes: true
-          fail_on_unmatched_files: true
-          files: artifacts/*
+      - name: Create release if needed
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" \
+              --target "$GITHUB_SHA" \
+              --title "Book and Quill $TAG" \
+              --generate-notes
+          fi
+
+      - name: Upload assets
+        run: |
+          set -euo pipefail
+          ls -lh artifacts
+          for f in artifacts/*; do
+            for attempt in 1 2 3 4 5; do
+              if gh release upload "$TAG" "$f" --clobber; then
+                break
+              fi
+              if [ "$attempt" -eq 5 ]; then
+                echo "No se pudo subir $f tras 5 intentos" >&2
+                exit 1
+              fi
+              echo "Reintentando $f ($attempt/5)..."
+              sleep $((attempt * 15))
+            done
+          done

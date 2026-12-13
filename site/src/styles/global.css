@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Monocraft';
+  src: url('../assets/fonts/Monocraft.ttf') format('truetype');
+  font-display: swap;
+}
+
+@theme {
+  --font-pixel: 'Monocraft', 'Courier New', monospace;
+  --color-page: #2b2b2b;
+  --color-panel: #3d3d3d;
+  --color-panel-2: #474747;
+  --color-ink: #f3f3f3;
+  --color-muted: #b9b9b9;
+  --color-line: #111111;
+  --color-orange: #e0842f;
+  --color-orange-2: #b9601d;
+  --color-green: #7bd66a;
+}
+
+:root {
+  --hi: rgba(255, 255, 255, 0.09);
+  --lo: rgba(0, 0, 0, 0.38);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-page font-pixel text-[15px] leading-[1.65] text-ink;
+    background-image: repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.018) 0 2px,
+      transparent 2px 4px
+    );
+    image-rendering: pixelated;
+  }
+
+  img {
+    @apply block max-w-full;
+    image-rendering: pixelated;
+  }
+
+  a {
+    @apply text-green underline-offset-[3px] hover:text-[#a6f095];
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply mb-2 leading-tight tracking-[0.2px];
+  }
+
+  h1 {
+    @apply text-[clamp(24px,4vw,40px)];
+    text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  h2 {
+    @apply text-[clamp(20px,2.6vw,28px)];
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  h3 {
+    @apply text-[17px];
+  }
+
+  p {
+    @apply mb-3.5;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  :focus-visible {
+    @apply outline-dashed outline-[3px] outline-offset-[3px] outline-orange;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-[min(1120px,calc(100%_-_32px))];
+  }
+
+  .muted {
+    @apply text-muted;
+  }
+
+  .pixel {
+    @apply border-[3px] border-line;
+    box-shadow: inset 3px 3px 0 var(--hi), inset -3px -3px 0 var(--lo);
+  }
+
+  .pixel-card {
+    @apply border-[3px] border-line;
+    box-shadow: inset 3px 3px 0 var(--hi), inset -3px -3px 0 var(--lo),
+      6px 6px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .btn {
+    @apply inline-block cursor-pointer border-[3px] border-line bg-panel-2 px-4 py-2.5 text-center font-bold text-ink no-underline;
+    box-shadow: inset 3px 3px 0 var(--hi), inset -3px -3px 0 var(--lo),
+      4px 4px 0 var(--lo);
+    transition: transform 60ms steps(1), background 120ms;
+  }
+
+  .btn:hover {
+    @apply bg-[#555] text-white;
+  }
+
+  .btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: inset 3px 3px 0 var(--lo), inset -3px -3px 0 var(--hi),
+      1px 1px 0 var(--lo);
+  }
+
+  .btn:disabled {
+    @apply cursor-not-allowed opacity-55;
+  }
+
+  .btn-primary {
+    @apply bg-orange text-[#241304] hover:bg-[#f09a45] hover:text-[#241304];
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-ghost {
+    @apply bg-[#3a3a3a];
+  }
+
+  .btn-small {
+    @apply px-2.5 py-1.5 text-[13px];
+  }
+
+  .btn-block {
+    @apply w-full;
+  }
+
+  .skip {
+    @apply absolute left-[-999px];
+  }
+
+  .skip:focus {
+    @apply left-2 top-2 z-50 border-[3px] border-line bg-orange px-3 py-2 text-[#1a1a1a];
+  }
+
+  .detail-body {
+    @apply mt-2.5 mb-0 text-[13px] text-[#ddd];
+  }
+
+  .item.is-in-cart {
+    outline: 3px solid var(--color-green);
+    outline-offset: -3px;
+  }
+
+  #cartItems li {
+    @apply flex justify-between gap-2 border-2 border-line bg-[#333] px-2 py-1.5 text-[13px];
+  }
+
+  #cartItems button {
+    @apply cursor-pointer border-0 bg-none text-xs text-muted hover:text-[#ff8a8a];
+  }
+
+  .raptor {
+    @apply pointer-events-none fixed bottom-[8vh] left-0 z-[100] flex items-end gap-2;
+    animation: raptor-run 1.6s linear forwards;
+    filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.35));
+  }
+
+  .raptor-img {
+    width: clamp(160px, 30vw, 340px);
+    height: auto;
+    filter: invert(1);
+    transform: scaleX(-1);
+  }
+
+  .raptor-text {
+    @apply text-[clamp(18px,4vw,34px)] font-bold text-orange;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  }
+}
+
+@keyframes raptor-run {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(130vw);
+  }
+}
+
+/* Unlayered so it wins over the Tailwind utility with the orange stripes. */
+.banner.is-fools {
+  background: repeating-linear-gradient(
+    90deg,
+    #e0245e 0 14px,
+    #e0842f 14px 28px,
+    #f2d024 28px 42px,
+    #7bd66a 42px 56px,
+    #4aa3df 56px 70px,
+    #9b59b6 70px 84px
+  );
+  color: #fff;
+  text-shadow: 2px 2px 0 #111;
+}

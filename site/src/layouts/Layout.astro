@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Book and Quill · Tienda de descargas',
+  description = 'Editor de libros estilo Minecraft para Android, Linux, Windows y macOS. Proyecto fan sin ánimo de lucro, no afiliado a Mojang ni Microsoft.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2b2b2b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${base}assets/img/icon.png`} />
+    <link rel="icon" type="image/png" href={`${base}assets/img/favicon.png`} />
+    <link rel="apple-touch-icon" href={`${base}assets/img/apple-touch-icon.png`} />
+  </head>
+  <body>
+    <a class="skip" href="#content" data-i18n="skip">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>

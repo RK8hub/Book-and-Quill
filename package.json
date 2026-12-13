@@ -1,0 +1,110 @@
+{
+  "name": "BookAndQuill",
+  "version": "0.0.1",
+  "private": true,
+  "license": "MIT",
+  "author": "RK8hub",
+  "homepage": "https://rk8hub.github.io/Book-and-Quill/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RK8hub/Book-and-Quill.git"
+  },
+  "scripts": {
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "ios:clear-prebuild-caches": "rm -rf $HOME/Library/Caches/ReactNative",
+    "lint": "eslint .",
+    "start": "react-native start",
+    "test": "jest",
+    "web": "vite",
+    "web:build": "vite build",
+    "electron": "npm run web:build && electron .",
+    "electron:dist": "npm run web:build && electron-builder --linux AppImage",
+    "electron:dist:linux": "npm run web:build && electron-builder --linux AppImage tar.gz",
+    "electron:dist:win": "npm run web:build && electron-builder --win nsis",
+    "electron:dist:mac": "npm run web:build && electron-builder --mac dmg",
+    "site:dev": "pnpm --dir site dev",
+    "site:build": "pnpm --dir site build",
+    "site:preview": "pnpm --dir site preview",
+    "site:play": "npm run web:build && node scripts/copy-play.mjs",
+    "site:play:clean": "node scripts/copy-play.mjs --clean"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "^3.1.1",
+    "@react-native/new-app-screen": "0.89.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.89.0",
+    "react-native-safe-area-context": "^5.5.2",
+    "react-native-sound": "^0.13.0",
+    "react-native-web": "^0.21.4",
+    "react-native-webview": "^14.0.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "21.1.2",
+    "@react-native/babel-preset": "0.89.0",
+    "@react-native/community-cli-plugin": "0.89.0",
+    "@react-native/eslint-config": "0.89.0",
+    "@react-native/jest-preset": "0.89.0",
+    "@react-native/metro-config": "0.89.0",
+    "@react-native/typescript-config": "0.89.0",
+    "@types/jest": "^29.5.13",
+    "@types/react": "^19.2.0",
+    "@types/react-test-renderer": "^19.1.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.7.0",
+    "eslint": "^8.19.0",
+    "jest": "^29.6.3",
+    "playwright": "^1.66.0",
+    "prettier": "2.8.8",
+    "react-test-renderer": "19.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">= 22.11.0"
+  },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.bookandquill.app",
+    "productName": "Book and Quill",
+    "files": [
+      "electron/**/*",
+      "dist-web/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist-pc",
+      "buildResources": "build"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ],
+      "category": "Office",
+      "artifactName": "Book-and-Quill-linux.${ext}"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "Book-and-Quill-windows-setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.productivity",
+      "identity": null,
+      "artifactName": "Book-and-Quill-macos.${ext}"
+    }
+  }
+}

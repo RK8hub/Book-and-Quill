@@ -1,0 +1,138 @@
+export type Lang = 'es' | 'en';
+
+export const STRINGS: Record<Lang, Record<string, string>> = {
+  es: {
+    skip: 'Saltar al contenido',
+    navStore: 'Tienda',
+    navInstall: 'Instalar',
+    navLegal: 'Legal',
+    banner: '♥ No es broma: todo cuesta $0 ♥',
+    bannerFools: '♥ ¡April Fools! ♥',
+    heroTitle: '¡Bienvenido a la tienda de Book and Quill!',
+    heroLead:
+      'Un editor de libros pixelado inspirado en Minecraft. Gratis para todas las plataformas. Sin ánimo de lucro, sin anuncios y sin microtransacciones.',
+    heroCta: 'Ir a la tienda',
+    heroPlay: 'Jugar en el navegador',
+    heroCaption: 'Editor de Book and Quill',
+    storeTitle: 'Productos',
+    storeSub: 'Elige tu plataforma. Todos los artículos: $0.',
+    androidName: 'Book and Quill · Android',
+    androidNote: 'Instalación por sideload.',
+    linuxAppImageName: 'Book and Quill · Linux (AppImage)',
+    linuxAppImageNote: 'Requiere libfuse2 para ejecutarse.',
+    linuxTarName: 'Book and Quill · Linux (tar.gz)',
+    linuxTarNote: 'Sin dependencias de FUSE.',
+    windowsName: 'Book and Quill · Windows',
+    windowsNote: 'Instalador NSIS (sin firma).',
+    macosName: 'Book and Quill · macOS',
+    macosNote: 'Sin firmar: abre con clic derecho.',
+    addCart: 'Añadir al carrito',
+    remove: 'Quitar',
+    cartTitle: '¡Tu carrito!',
+    cartEmpty: 'Aún no has añadido nada.',
+    checkout: 'Ir a pagar',
+    cartFine: 'Pago simulado: al pulsar se descarga lo que tengas en el carrito.',
+    installTitle: 'Cómo instalar',
+    installAndroid: 'Android (APK)',
+    installAndroidBody:
+      'Descarga el APK, permite instalar apps de origen desconocido y ábrelo. Puede que el sistema avise que no es de Play Store: es normal.',
+    installLinuxAppImage: 'Linux (AppImage)',
+    installLinuxAppImageBody:
+      'Haz el archivo ejecutable (chmod +x) y ejecútalo. Si falla por FUSE, instala libfuse2 o usa la versión tar.gz.',
+    installLinuxTar: 'Linux (tar.gz)',
+    installLinuxTarBody:
+      'Extrae el archivo y ejecuta el binario bookandquill. No necesita FUSE.',
+    installWindows: 'Windows',
+    installWindowsBody:
+      'Ejecuta el instalador. Si SmartScreen avisa, elige Más información → Ejecutar de todos modos (no está firmado).',
+    installMacos: 'macOS',
+    installMacosBody:
+      'Abre el DMG, arrastra la app a Aplicaciones y ábrela con clic derecho → Abrir (Gatekeeper, no está firmada).',
+    installNoBuild:
+      'Si una plataforma aún no aparece en la última versión, es que todavía no se ha compilado. El código se compila con GitHub Actions.',
+    legalTitle: 'Legal y licencias',
+    legalFanTitle: 'Proyecto fan',
+    legalFanBody:
+      'Proyecto sin ánimo de lucro, no afiliado a Mojang ni Microsoft. NO ES UN PRODUCTO OFICIAL DE MINECRAFT.',
+    legalPurposeTitle: 'Propósito educativo',
+    legalPurposeBody:
+      'Reinterpretación clean-room: no se usó ni descompiló el código de Minecraft. Se hizo para practicar análisis abstracto de funciones e ingeniería inversa de caja negra.',
+    legalAssetsTitle: 'Recursos',
+    legalAssetsBody:
+      'Los recursos inspirados en Minecraft pertenecen a Mojang AB y Microsoft Corporation y no se licencian aquí. Si los titulares lo piden, se retiran a la primera solicitud.',
+    legalCodeTitle: 'Código',
+    legalCodeBody: 'El código propio es open source bajo licencia MIT.',
+    legalDisclaimerLink: 'Aviso legal',
+    legalThirdPartyLink: 'Terceros',
+    footerMade: 'Hecho con ♥ como homenaje al April Fools 2011.',
+    footerNoWarranty: 'Se ofrece tal cual, sin garantía ni mantenimiento.',
+    footerMojang: 'Minecraft es una marca de Mojang/Microsoft.',
+  },
+  en: {
+    skip: 'Skip to content',
+    navStore: 'Store',
+    navInstall: 'Install',
+    navLegal: 'Legal',
+    banner: '♥ Not a joke: everything costs $0 ♥',
+    bannerFools: '♥ April Fools! ♥',
+    heroTitle: 'Welcome to the Book and Quill store!',
+    heroLead:
+      'A pixelated book editor inspired by Minecraft. Free on every platform. Non-profit, no ads and no microtransactions.',
+    heroCta: 'Go to the store',
+    heroPlay: 'Play in your browser',
+    heroCaption: 'Book and Quill editor',
+    storeTitle: 'Products',
+    storeSub: 'Pick your platform. Every item: $0.',
+    androidName: 'Book and Quill · Android',
+    androidNote: 'Sideload install.',
+    linuxAppImageName: 'Book and Quill · Linux (AppImage)',
+    linuxAppImageNote: 'Needs libfuse2 to run.',
+    linuxTarName: 'Book and Quill · Linux (tar.gz)',
+    linuxTarNote: 'No FUSE dependency.',
+    windowsName: 'Book and Quill · Windows',
+    windowsNote: 'NSIS installer (unsigned).',
+    macosName: 'Book and Quill · macOS',
+    macosNote: 'Unsigned: open with right click.',
+    addCart: 'Add to cart',
+    remove: 'Remove',
+    cartTitle: 'Your cart!',
+    cartEmpty: 'You have not added anything yet.',
+    checkout: 'Proceed to Checkout',
+    cartFine: 'Simulated payment: clicking downloads whatever is in your cart.',
+    installTitle: 'How to install',
+    installAndroid: 'Android (APK)',
+    installAndroidBody:
+      'Download the APK, allow installs from unknown sources and open it. Your system may warn that it is not from the Play Store: that is expected.',
+    installLinuxAppImage: 'Linux (AppImage)',
+    installLinuxAppImageBody:
+      'Make the file executable (chmod +x) and run it. If FUSE fails, install libfuse2 or use the tar.gz build.',
+    installLinuxTar: 'Linux (tar.gz)',
+    installLinuxTarBody:
+      'Extract the archive and run the bookandquill binary. It does not need FUSE.',
+    installWindows: 'Windows',
+    installWindowsBody:
+      'Run the installer. If SmartScreen warns, choose More info → Run anyway (the app is unsigned).',
+    installMacos: 'macOS',
+    installMacosBody:
+      'Open the DMG, drag the app to Applications and open it with right click → Open (Gatekeeper, the app is unsigned).',
+    installNoBuild:
+      'If a platform is missing from the latest version, it has not been built yet. The code is built with GitHub Actions.',
+    legalTitle: 'Legal and licenses',
+    legalFanTitle: 'Fan project',
+    legalFanBody:
+      'Non-profit project, not affiliated with Mojang or Microsoft. NOT AN OFFICIAL MINECRAFT PRODUCT.',
+    legalPurposeTitle: 'Educational purpose',
+    legalPurposeBody:
+      'Clean-room reinterpretation: Minecraft code was not used or decompiled. Made to practice abstract function analysis and black-box reverse engineering.',
+    legalAssetsTitle: 'Assets',
+    legalAssetsBody:
+      'Minecraft-inspired assets belong to Mojang AB and Microsoft Corporation and are not licensed here. If the rights holders ask, they are removed on the first request.',
+    legalCodeTitle: 'Code',
+    legalCodeBody: 'The original code is open source under the MIT license.',
+    legalDisclaimerLink: 'Legal notice',
+    legalThirdPartyLink: 'Third parties',
+    footerMade: 'Made with ♥ as a tribute to the 2011 April Fools store.',
+    footerNoWarranty: 'Provided as is, without warranty or maintenance.',
+    footerMojang: 'Minecraft is a trademark of Mojang/Microsoft.',
+  },
+};

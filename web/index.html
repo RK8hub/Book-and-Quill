@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book and Quill</title>
+    <style>
+      @font-face {
+        font-family: 'Monocraft';
+        src: url('/fonts/Monocraft.ttf') format('truetype');
+        font-display: block;
+      }
+      div[style*='background-image'] {
+        image-rendering: pixelated;
+      }
+      html,
+      body,
+      #root {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+      #root {
+        display: flex;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+---
+import {STRINGS} from '../data/strings';
+import type {Platform} from '../data/platforms';
+
+type Props = Platform;
+
+const platform = Astro.props;
+const name = STRINGS.es[platform.nameKey] ?? platform.nameKey;
+const note = STRINGS.es[platform.noteKey] ?? platform.noteKey;
+---
+
+<li
+  class="item pixel-card grid grid-cols-[64px_minmax(0,1fr)] gap-3.5 bg-panel p-3.5 max-[520px]:grid-cols-[44px_minmax(0,1fr)]"
+  data-platform={platform.id}
+>
+  <div
+    class="grid h-16 place-items-center border-[3px] border-line bg-[#2f2f2f] text-[34px] leading-none shadow-[inset_2px_2px_0_var(--hi),inset_-2px_-2px_0_var(--lo)] grayscale-[0.15] max-[520px]:h-11 max-[520px]:text-[22px]"
+    aria-hidden="true"
+  >
+    {platform.icon}
+  </div>
+  <div>
+    <div class="text-[22px] font-bold text-green [text-shadow:2px_2px_0_rgba(0,0,0,0.5)]">$0</div>
+    <h3 class="mt-0.5 mb-1" data-i18n={platform.nameKey}>{name}</h3>
+    <p class="m-0 mb-0.5 text-[13px] text-muted">
+      {platform.format} · <span data-size={platform.id}>{platform.size}</span> · v<span data-version>0.0.1</span>
+    </p>
+    <p class="m-0 mb-2.5 text-xs text-[#9f9f9f]" data-i18n={platform.noteKey}>{note}</p>
+    <div class="flex flex-wrap gap-2">
+      <button class="btn btn-small" type="button" data-add={platform.id} data-i18n="addCart">
+        Añadir al carrito
+      </button>
+    </div>
+  </div>
+</li>
